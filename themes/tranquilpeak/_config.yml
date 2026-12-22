@@ -1,0 +1,299 @@
+# 强烈建议使用 CDN 加速页面加载。
+# 有很多免费 CDN，例如 Cloudinary，也可以通过
+# Google Photos 之类的服务间接使用。
+
+# 如果你想自己托管图片，请阅读以下说明：
+# 普通用户：如果只使用本主题，请直接将图片放在 `source/assets/images` 文件夹
+# 如果想添加本地图片，也可以直接放在 `source/assets/images` 文件夹
+# 开发者：如果修改了主题，请将图片放在 `source/_images` 文件夹，并
+# 使用 grunt 任务 `build` 同步资源
+
+
+# 图片目录（默认：images）
+image_dir: assets/images
+
+
+# ---------------------
+# 侧栏配置
+# ---------------------
+
+#    可以按需添加任意数量的链接分组和链接
+#    只需遵守缩进层级：`链接分组` -> `链接` -> `title、link、icon`
+#    示例：
+#    -------------
+#    sidebar:                   # 不要修改此变量名
+#         menu:                 # 链接分组名称（可修改）
+#             home:             # 链接名称（可修改）
+#                title: Home    # 链接显示的文字
+#                url: /         # 链接地址。站内链接无需填写域名
+#                icon: home     # Font Awesome 图标的 CSS 类名
+#                               # 前往 https://fontawesome.com/icons?d=gallery&m=free 查找所需图标
+sidebar:
+    menu:
+        home:
+            title: global.home
+            url: /
+            icon: fa fa-home
+        categories:
+            title: global.categories
+            url: /all-categories
+            icon: fa fa-bookmark
+        tags:
+            title: global.tags
+            url: /all-tags
+            icon: fa fa-tags
+        archives:
+            title: global.archives
+            url: /all-archives
+            icon: fa fa-archive
+        search:
+            title: global.search
+            url: "#search"
+            icon: fa fa-search
+            # 使用 `open-algolia-search` 类可以打开 Algolia 搜索弹窗
+            class: open-algolia-search
+        about:
+            title: global.about
+            url: "#about"
+            icon: fa fa-question
+    author_links:
+        github:
+            title: global.github
+            url: https://github.com/qitry
+            icon: fab fa-github
+        mail:
+            title: global.mail
+            url: mailto:lyl518@outlook.com
+            icon: fa fa-envelope
+    rss:
+        rss:
+            title: global.rss
+            url: /atom.xml
+            icon: fa fa-rss
+
+
+# --------------------
+# 页头配置
+# --------------------
+
+# 页头右侧的链接可以自定义
+# 可以在页头右侧添加一个图标链接，用来替代作者的 Gravatar 头像或个人图片。
+# 当 `icon` 为空时，默认显示作者的 Gravatar 头像或个人图片
+# 不要修改 `header`、`right_link`、`url`、`icon` 和 `class` 变量名
+# 例如，显示一个打开 Algolia 搜索窗口的快捷入口：
+#     url: /#search
+#     icon: "fa fa-search"
+#     class: open-algolia-search
+header:
+    right_link:
+        url: /#about
+        icon:
+        class:
+
+
+# ------
+# 作者
+# ------
+
+# 个人简介和职业可在 `languages` 文件夹中的各语言文件里修改
+author:
+    email: lyl518@outlook.com
+    location: China Hunan
+    # 个人头像，开发环境放在 `source/_images/` 文件夹
+    # 或生产环境放在 `source/assets/images/` 文件夹
+    # 也可以使用外部链接
+    # 如果填写了 `gravatar_email`，此处会被 Gravatar 头像覆盖
+    picture: http://q.qlogo.cn/headimg_dl?dst_uin=3691670732&spec=640&img_type=jpg
+    # Twitter 用户名，不带 @。例如：`tranquilpeak`
+    twitter: "@YanSui_Official"
+    # 个人 Google Plus 资料 ID，不是博客或企业主页 ID。
+    # 例如：`+JohnDoe` 或 `123812884128439`
+    google_plus:
+    # 企业 Google Plus 资料 ID。未填写时将使用个人 ID。
+    # 例如：`+Tranquilpeak` 或 `123812884128439`
+    google_plus_business:
+
+
+# -------------
+# 自定义
+# -------------
+
+# 定义侧栏的显示行为
+# 1：超大屏幕显示超宽侧栏，大屏幕显示宽侧栏，
+# 中等屏幕显示中等侧栏，小屏幕显示页头栏；
+# 超大屏幕滑动展开超宽侧栏，其余更小屏幕滑动展开宽侧栏（默认）
+# 2：大屏幕显示宽侧栏，中等屏幕显示中等侧栏，
+# 小屏幕显示页头栏，滑动展开宽侧栏
+# 3：大屏和中等屏幕显示中等侧栏，小屏幕显示页头栏，
+# 滑动展开中等侧栏
+# 4：所有屏幕均显示页头栏，超大屏幕滑动展开超宽侧栏，
+# 其余更小屏幕滑动展开宽侧栏
+# 5：所有屏幕均显示页头栏，大屏幕滑动展开宽侧栏
+# 6：所有屏幕均显示页头栏，滑动展开中等侧栏
+sidebar_behavior: 1
+# 在所有文章页隐藏侧栏，让文章占满宽度以提升阅读体验，
+# 并更好地展示宽图和封面图。（true：启用，false：禁用）
+clear_reading: true
+# 在索引页显示每篇文章的缩略图（false：禁用，true：启用）
+thumbnail_image: true
+# 在索引页中缩略图相对标题的位置（`right`、`left` 或 `bottom`）
+# 如果有旧文章需要保留旧样式，请将此值设为 `right`
+# 也可在单篇文章中设置 `thumbnailImagePosition` 覆盖此配置
+thumbnail_image_position: right
+# 当文章没有缩略图时，自动选择封面图或图库中的第一张照片
+# 作为缩略图
+# 如果旧文章使用封面图或第一张照片作为缩略图，请将此值设为 `true`
+# 也可在单篇文章中设置 `autoThumbnailImage` 为 `false` 覆盖此配置
+auto_thumbnail_image: true
+# 博客封面图。强烈建议使用 CDN 加速页面加载。
+# 有很多免费 CDN，例如 Cloudinary，也可以通过
+# Google Photos 之类的服务间接使用。
+# 当前图片托管在 AWS S3 上，并通过 AWS CloudFront 分发。
+# 否则请将图片放在 `source/_images/` 文件夹（开发环境）
+# 或放在 `source/assets/images/`（生产环境，如果无法或不想构建主题）
+# 并使用相对路径：`your-image.png`
+cover_image: cover.jpg
+# 网站图标，位于 `source/_images/` 文件夹（开发环境）或 `source/assets/images/`（生产环境）
+favicon: favicon.jpg
+# 在文章末尾显示图库（文章需设置 photos 变量）（false：禁用，true：启用）
+image_gallery: true
+# 归档、分类和标签页的分页行为（false：禁用分页，true：启用分页）
+archive_pagination: true
+category_pagination: true
+tag_pagination: true
+
+# ---------------
+# 评论系统
+# ---------------
+
+# Disqus 站点短名（shortname）
+disqus_shortname:
+# Gitment 配置
+# 阅读 https://github.com/imsun/gitment#get-started 了解如何配置 Gitment
+gitment:
+    # 开关
+    enable: false
+    # GitHub ID（GitHub 用户名）：
+    github_id:
+    # 用于存放评论的仓库：
+    repo:
+    # 客户端 ID：
+    client_id:
+    # 客户端密钥：
+    client_secret:
+    # 用于将文章关联到 GitHub issue 的文章属性。
+    # 查看所有属性：https://hexo.io/docs/variables#Page-Variables
+    # 推荐使用 `path`，因为标识符必须唯一且不超过 50 个字符。
+    post_identifier: permalink
+
+# Gitalk 配置
+# 阅读 https://github.com/gitalk/gitalk#options 了解如何配置 Gitalk
+gitalk:
+    # 开关
+    enable: false
+    # 客户端 ID：
+    client_id:
+    # 客户端密钥：
+    client_secret:
+    # GitHub ID（GitHub 用户名）：
+    owner:
+    # 用于存放评论的仓库：
+    repo:
+    # 用于将文章关联到 GitHub issue 的文章属性。
+    # 查看所有属性：https://hexo.io/docs/variables#Page-Variables
+    # 推荐使用 `path`，因为标识符必须唯一且不超过 50 个字符。
+    post_identifier: path
+    # 查看所有选项：https://github.com/gitalk/gitalk#options
+    options:
+        language: "en"
+        perPage: 10
+        distractionFreeMode: false
+        enableHotKey: true
+        pagerDirection: "first"
+
+# -------------------
+# 集成服务
+# -------------------
+
+# Google Analytics 网站媒体资源 ID：UA-XXXXX-X
+google_analytics_id:
+# 百度统计网站媒体资源 ID：9505a5af654a2478f93fd6c0ae4f687d
+baidu_analytics_id:
+# Gravatar 邮箱。填写后会覆盖博客中所有位置的 `author.picture`
+gravatar_email:
+# 用于将博客与 Facebook 账户关联（Facebook Insights）的 Facebook 用户 ID，多个 ID 用逗号分隔，例如：9830047,1003342
+fb_admin_ids:
+# 用于将博客与 Facebook 应用关联（Facebook Insights）的 Facebook 应用 ID，例如：9841307
+fb_app_id:
+
+
+# ---------------
+# 分享选项
+# ---------------
+
+# 通过注释或取消注释来禁用或启用分享选项。
+# 如需添加分享选项，请按以下步骤操作。
+# 示例：添加 `foo_bar` 社交平台：
+#
+# 1. 参照其他选项添加一个新选项。
+# ```
+# sharing_options:
+#     foo_bar:
+#         icon: "fa-foo_bar"
+#         url: "https://www.foo_bar.com/sharer/sharer.php?u={{post.permalink}}"
+# ```
+#
+# 2. 在使用的语言文件中添加一行（位置：`themes/tranquilpeak/languages/`）
+# ```
+# global:
+#     share_on_foo_bar: "Share on Foo Bar"
+# ```
+sharing_options:
+    weibo:
+        icon: "fab fa-weibo"
+        url: "http://service.weibo.com/share/share.php?&title={{post.permalink}}"
+    qq:
+        icon: "fab fa-qq"
+        url: "http://connect.qq.com/widget/shareqq/index.html?url={{post.permalink}}&title={{post.title}}"
+    qzone:
+        icon: "fa fa-star"
+        url: "http://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url={{post.permalink}}"
+    twitter:
+        icon: "fab fa-twitter"
+        url: "https://twitter.com/intent/tweet?text={{post.permalink}}"
+    facebook:
+        icon: "fab fa-facebook"
+        url: "https://www.facebook.com/sharer/sharer.php?u={{post.permalink}}"
+# 商务社交平台
+#    linkedin:
+#        icon: "fab fa-linkedin"
+#        url: "https://www.linkedin.com/shareArticle?mini=true&url={{post.permalink}}"
+#    xing:
+#        icon: "fab fa-xing"
+#        url: "https://www.xing.com/spi/shares/new?url={{post.permalink}}"
+# 亚洲社交平台
+#    weibo:
+#        title: "Weibo"
+#        icon: "fab fa-weibo"
+#        url: "http://service.weibo.com/share/share.php?&title={{post.permalink}}"
+#    qq:
+#        title: "QQ"
+#        icon: "fab fa-qq"
+#        url: "http://connect.qq.com/widget/shareqq/index.html?url={{post.permalink}}&title={{post.title}}"
+#    qzone:
+#        title: "Qzone"
+#        icon: "fa fa-star"
+#        url: "http://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url={{post.permalink}}"
+#    renren:
+#        title: "Renren"
+#        icon: "fab fa-renren"
+#        url: "http://widget.renren.com/dialog/share?resourceUrl={{post.permalink}}"
+# 俄罗斯社交平台
+#    vk:
+#        title: "VK"
+#        icon: "fab fa-vk"
+#        url: "https://vk.com/share.php?url={{post.permalink}}"
+#    odnoklassniki:
+#        title: "Odnoklassniki"
+#        icon: "fab fa-odnoklassniki"
+#        url: "https://connect.ok.ru/offer?url={{post.permalink}}"
