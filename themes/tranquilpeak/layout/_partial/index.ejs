@@ -4,6 +4,23 @@
         var tableOfContents = null;
         var thumbnailImageUrl = post.thumbnailImageUrl;
         var postContent = post.content;
+        var excerptText = '';
+        if (post.excerpt) {
+            excerptText = post.excerpt
+                .replace(/<[^>]*>/g, ' ')
+                .replace(/&nbsp;/g, ' ')
+                .replace(/&amp;/g, '&')
+                .replace(/&lt;/g, '<')
+                .replace(/&gt;/g, '>')
+                .replace(/&quot;/g, '"')
+                .replace(/&#39;|&#x27;/g, "'")
+                .replace(/\s+/g, ' ')
+                .trim();
+            var excerptChars = Array.from(excerptText);
+            if (excerptChars.length > 50) {
+                excerptText = excerptChars.slice(0, 50).join('') + '...';
+            }
+        }
         // Define default position for the thumbnail image
         var thumbnailImagePosition = theme.thumbnail_image_position;
         /* Define thumbnail image */
@@ -65,7 +82,7 @@
             </div>
             <% if (post.excerpt || post.link) { %>
                 <div class="postShorten-excerpt">
-                    <%- post.excerpt %>
+                    <%= excerptText %>
                     <% if (post.link && __('post.go_to_website')) { %>
                         <a
                             href="<%- url_for(post.link) %>"
