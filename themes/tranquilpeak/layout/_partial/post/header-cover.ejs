@@ -15,7 +15,7 @@
 %>
         <div class="post-header-cover
                     <%= (post.metaAlignment ? 'text-' + post.metaAlignment : 'text-left') %>
-                    <%= (post.coverSize ? 'post-header-cover--' + post.coverSize : '') %>"
+                    post-header-cover--<%= post.coverSize || 'compact' %>"
              style="background-image:url('<%= coverImageUrl %>');"
              data-behavior="<%= sidebarBehavior %>">
             <% if (typeof post.coverMeta === "undefined" || post.coverMeta === 'in') { %>

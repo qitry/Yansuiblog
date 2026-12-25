@@ -19,4 +19,9 @@
     <% if (post.meta === undefined || post.meta) { %>
         <%- partial('meta',{classes: ['post-meta']}) %>
     <% } %>
+    <% if (post.coverImage && (!post.coverMeta || post.coverMeta === 'in') && post.tags && post.tags.length) { %>
+        <div class="post-header-cover-tags">
+            <%- partial('tag', {tags: post.tags}) %>
+        </div>
+    <% } %>
 </div>

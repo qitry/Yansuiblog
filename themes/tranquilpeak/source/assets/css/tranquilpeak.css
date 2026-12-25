@@ -2515,6 +2515,20 @@ a.fancybox {
   height: 60%;
 }
 
+.post-header-cover.post-header-cover--compact {
+  box-sizing: border-box;
+  height: 280px;
+  padding: calc(55px + 20px) 24px 20px;
+}
+.post-header-cover.post-header-cover--compact .post-header-cover-tags {
+  max-width: 750px;
+  margin: 10px auto 0;
+}
+.post-header-cover.post-header-cover--compact .post-header-cover-tags .tag {
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+}
+
 .post-header-cover-caption {
   margin: 5px 0 50px 0;
 }
@@ -2543,6 +2557,9 @@ a.fancybox {
     -webkit-transform: translate3d(75px, 0, 0);
     -moz-transform: translate3d(75px, 0, 0);
     transform: translate3d(75px, 0, 0);
+  }
+  .post-header-cover.post-header-cover--compact {
+    height: 240px;
   }
 }
 @media only screen and (min-width : 768px) and (max-width : 1023px) {
