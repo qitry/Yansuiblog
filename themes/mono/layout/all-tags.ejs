@@ -1,0 +1,14 @@
+<% const tags = site.tags.sort('name').filter(tag => tag.length); %>
+<section class="collection container">
+  <h1>标签</h1>
+  <% if (!tags.length) { %><p class="collection-empty">暂无标签</p><% } %>
+  <ul class="collection-tags">
+    <% tags.forEach(tag => { %>
+      <li id="<%= tag.name %>-list">
+        <a href="<%= url_for(tag.path) %>">
+          <%- icon('Hash', 15) %><%= tag.name %><span class="collection-count"><%= tag.length %></span>
+        </a>
+      </li>
+    <% }) %>
+  </ul>
+</section>

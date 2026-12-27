@@ -1,0 +1,14 @@
+profile:
+  github: https://github.com/qitry
+  mail: lyl518@outlook.com
+  location: 中国，湖南
+  bio: 热爱生活，热爱技术，还有我的女友。
+  job: TypeScript / PHP 后端程序员，也做前端开发和 UI 设计。
+
+# Local photos for the masthead and for posts without an explicit coverImage.
+scenes: [summit, forest, hills]
+covers:
+  '01': laptop
+  '02': woods
+  hello-world: building
+  2024-11-03-hexo-github-actions: terminal

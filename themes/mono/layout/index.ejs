@@ -1,0 +1,73 @@
+<% if (is_home_first_page()) { %>
+  <header class="masthead">
+    <div class="landscape" aria-hidden="true">
+      <% theme.scenes.forEach((name, index) => {
+        const path = url_for(`assets/photos/${name}`);
+      %>
+        <% if (index > 0) { %><template><% } %>
+        <img src="<%= path %>-960.webp" srcset="<%= path %>-960.webp 960w, <%= path %>-1440.webp 1440w, <%= path %>-1920.webp 1920w"
+          sizes="(max-width: 680px) 100vw, 75vw" alt="" fetchpriority="<%= index ? 'auto' : 'high' %>">
+        <% if (index > 0) { %></template><% } %>
+      <% }) %>
+    </div>
+    <div class="container masthead-inner">
+      <div class="identity">
+        <h1><% if (config.title.endsWith(' Blog')) { %><%= config.title.slice(0, -5) %> <em>Blog</em><% } else { %><%= config.title %><% } %></h1>
+        <p><%= config.subtitle %></p>
+        <%- partial('_partial/contacts') %>
+      </div>
+      <% if (theme.scenes.length > 1) { %>
+        <div class="scene-tools js-only" role="group" aria-label="切换风景">
+          <button aria-label="上一张风景" title="上一张风景" data-step="-1"><%- icon('ArrowLeft', 18) %></button>
+          <button aria-label="下一张风景" title="下一张风景" data-step="1"><%- icon('ArrowRight', 18) %></button>
+        </div>
+      <% } %>
+    </div>
+  </header>
+<% } %>
+
+<section class="container journal" aria-labelledby="journal-title">
+  <div class="journal-bar">
+    <% if (is_home_first_page()) { %><h2 id="journal-title">最新文章</h2><% } else { %><h1 id="journal-title">全部文章</h1><% } %>
+    <% const categories = site.categories.filter(c => c.length).sort('-length'); %>
+    <% if (categories.length) { %>
+      <nav class="topics" aria-label="按分类浏览" <%- page.total === 1 ? 'data-filter' : '' %>>
+        <a href="<%= url_for('/') %>" aria-current="true">全部</a>
+        <% categories.each(category => { %>
+          <a href="<%= url_for(category.path) %>"><%= category.name %></a>
+        <% }) %>
+      </nav>
+    <% } %>
+    <div data-slot="toggle-group" class="view-selector js-only" role="group" aria-label="浏览模式">
+      <% for (const [view, label, symbol] of [['grid', '网格视图', 'LayoutGrid'], ['list', '列表视图', 'List']]) { %>
+        <button data-slot="toggle-group-item" data-view="<%= view %>" class="<%= toggleVariants() %>" aria-label="<%= label %>" title="<%= label %>" aria-pressed="<%= view === 'grid' %>"><%- icon(symbol, 17) %></button>
+      <% } %>
+    </div>
+  </div>
+  <div class="entries">
+    <% page.posts.each((post, index) => { %>
+      <article class="entry">
+        <div class="entry-image">
+          <img width="800" height="460" alt="" loading="<%= index < 3 ? 'eager' : 'lazy' %>" src="<%= cover_for(post) %>"
+            <% if (!post.coverImage && !post.thumbnailImage) { %>
+              srcset="<%= cover_for(post, 480) %> 480w, <%= cover_for(post) %> 800w"
+              sizes="(max-width: 580px) calc(100vw - 42px), (max-width: 960px) 46vw, 356px"
+            <% } %>>
+        </div>
+        <div class="entry-content">
+          <div class="entry-meta">
+            <% post.categories.each(category => { %>
+              <a href="<%= url_for(category.path) %>" data-slot="badge" class="<%= badgeVariants() %>"><%= category.name %></a>
+            <% }) %>
+            <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY.MM.DD') %></time>
+            <span><%- icon('Clock3', 14) %><%= read_minutes(post) %> 分钟</span>
+          </div>
+          <h3><a href="<%= url_for(post.link || post.path) %>"><%= post.title || '未命名文章' %><%- icon('ArrowUpRight', 20) %></a></h3>
+          <p><%= summary(post) %></p>
+        </div>
+      </article>
+    <% }) %>
+    <% if (!page.posts.length) { %><p>暂无文章</p><% } %>
+  </div>
+  <%- partial('_partial/pagination') %>
+</section>

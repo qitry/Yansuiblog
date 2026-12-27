@@ -1,0 +1,7 @@
+<% if (page.total > 1) { %>
+  <nav aria-label="分页" class="pagination">
+    <% if (page.prev) { %><a href="<%= url_for(page.prev_link) %>" aria-label="上一页" rel="prev"><%- icon('ChevronLeft', 17) %></a><% } %>
+    <%- paginator({prev_next: false, mid_size: 1}) %>
+    <% if (page.next) { %><a href="<%= url_for(page.next_link) %>" aria-label="下一页" rel="next"><%- icon('ChevronRight', 17) %></a><% } %>
+  </nav>
+<% } %>

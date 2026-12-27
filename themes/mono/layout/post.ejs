@@ -1,0 +1,66 @@
+<%
+  const post = is_post();
+  const contents = page.toc === false ? '' : toc(page.content, { list_number: false, max_depth: 3 });
+%>
+<article class="container reader<%= contents ? ' reader-with-toc' : '' %>">
+  <header class="reader-header">
+    <a href="<%= url_for('/') %>" class="reader-home"><%- icon('ArrowLeft', 16) %>返回首页</a>
+    <h1><%= page.title %></h1>
+    <% if (post) { %>
+      <div class="reader-meta">
+        <% page.categories.each(category => { %>
+          <a href="<%= url_for(category.path) %>"><%= category.name %></a>
+        <% }) %>
+        <time datetime="<%= date_xml(page.date) %>"><%= date(page.date, 'YYYY-MM-DD') %></time>
+        <span><%- icon('Clock', 14) %><%= read_minutes(page) %> 分钟</span>
+        <span class="reader-share"></span>
+      </div>
+    <% } %>
+  </header>
+
+  <% if (contents) { %>
+    <details class="reader-toc">
+      <summary><%- icon('List', 16) %>目录<%- icon('ChevronDown', 16) %></summary>
+      <nav aria-label="文章目录"><%- contents %></nav>
+    </details>
+  <% } %>
+
+  <div class="reader-body"><%- page.content %></div>
+
+  <% if (post) { %>
+    <footer class="reader-footer" id="post-footer">
+      <% if (page.tags.length) { %>
+        <div class="reader-tags">
+          <% page.tags.each(tag => { %>
+            <a href="<%= url_for(tag.path) %>" rel="tag"><span aria-hidden="true">#</span><%= tag.name %></a>
+          <% }) %>
+        </div>
+      <% } %>
+      <% if (page.prev || page.next) { %>
+        <nav class="reader-neighbors" aria-label="相邻文章">
+          <% if (page.prev) { %>
+            <a rel="prev" href="<%= url_for(page.prev.path) %>">
+              <span><%- icon('ArrowLeft', 16) %>上一篇</span><%= page.prev.title %>
+            </a>
+          <% } %>
+          <% if (page.next) { %>
+            <a rel="next" href="<%= url_for(page.next.path) %>">
+              <span>下一篇<%- icon('ArrowRight', 16) %></span><%= page.next.title %>
+            </a>
+          <% } %>
+        </nav>
+      <% } %>
+    </footer>
+  <% } %>
+</article>
+
+<template id="reader-copy">
+  <button type="button" class="icon-button reader-copy">
+    <%- icon('Copy', 16) %><%- icon('Check', 16) %><%- icon('X', 16) %>
+    <span aria-live="polite" role="status"></span>
+  </button>
+</template>
+<dialog class="reader-zoom" aria-label="图片预览">
+  <button type="button" class="icon-button" aria-label="关闭预览" title="关闭预览" autofocus><%- icon('X', 20) %></button>
+  <img alt="">
+</dialog>

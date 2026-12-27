@@ -1,0 +1,11 @@
+<ul class="collection-list">
+  <% entries.forEach(post => { %>
+    <li>
+      <a href="<%= url_for(post.path) %>">
+        <time datetime="<%= post.date.format('YYYY-MM-DD') %>"><%= post.date.format(dateFormat) %></time>
+        <span><%= post.title || '未命名文章' %></span>
+        <%- icon('ArrowUpRight', 18) %>
+      </a>
+    </li>
+  <% }) %>
+</ul>

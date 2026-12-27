@@ -1,0 +1,7 @@
+<%
+  const title = page.month ? `${page.year} 年 ${page.month} 月` : page.year ? `${page.year} 年` : '归档';
+  const back = page.month
+    ? { path: `${config.archive_dir}/${page.year}/`, label: `${page.year} 年` }
+    : page.year ? { path: 'all-archives/', label: '归档' } : null;
+%>
+<%- partial('_partial/collection', { title, posts: page.posts, back }) %>

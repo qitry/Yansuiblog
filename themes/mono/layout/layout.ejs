@@ -1,0 +1,56 @@
+<%
+  const collection = is_archive() || is_tag() || is_category() || ['all-tags', 'all-categories', 'all-archives'].includes(page.layout);
+  const screen = is_home() ? 'home' : collection ? 'collections' : 'reader';
+  const section = (is_archive() || page.layout === 'all-archives') ? '归档'
+    : (is_tag() || page.layout === 'all-tags') ? '标签'
+    : (is_category() || page.layout === 'all-categories') ? '分类'
+    : is_home() ? '首页' : '';
+  const title = (collection ? [section, page.tag || page.category || page.year, page.month].filter(Boolean).join(' · ')
+    : page.title) || '';
+  const docTitle = [title, page.current > 1 && `第 ${page.current} 页`, config.title].filter(Boolean).join(' | ');
+  const canonical = full_url_for(path.replace(/index\.html$/, ''));
+%><!doctype html>
+<html lang="<%= config.language %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+  <title><%= docTitle %></title>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      root.classList.add('js');
+      let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+      try {
+        const theme = localStorage.getItem('mono-theme');
+        if (theme) dark = theme === 'dark';
+        if (localStorage.getItem('mono-view') === 'list') root.dataset.view = 'list';
+      } catch {}
+      root.classList.toggle('dark', dark);
+    })();
+  </script>
+  <link rel="canonical" href="<%= canonical %>">
+  <link rel="icon" href="<%= url_for('assets/mark.svg') %>" type="image/svg+xml">
+  <link rel="preload" href="<%= url_for('assets/manrope.woff2') %>" as="font" type="font/woff2" crossorigin>
+  <% if (is_home_first_page()) { %><link rel="preload" href="<%= url_for('assets/instrument.woff2') %>" as="font" type="font/woff2" crossorigin><% } %>
+  <%- css(['assets/ui', 'assets/site', `assets/${screen}`, 'assets/search']) %>
+  <%- feed_tag() %>
+  <%- open_graph({ title: docTitle, url: canonical, description: is_post() ? summary(page) : config.subtitle,
+    image: is_post() ? cover_for(page) : url_for(`assets/photos/${theme.scenes[0]}-1920.webp`), twitter_card: 'summary_large_image' }) %>
+  <script defer src="<%= url_for('assets/site.js') %>"></script>
+  <% if (screen !== 'collections') { %><script defer src="<%= url_for(`assets/${screen}.js`) %>"></script><% } %>
+  <script defer src="<%= url_for('assets/search.js') %>"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <%- partial('_partial/header', { section }) %>
+  <main id="main"><%- body %></main>
+  <footer class="site-footer container">
+    <span>© <%= date(Date.now(), 'YYYY') %> <%= config.author %></span>
+    <a href="<%= url_for(config.feed.path) %>"><%- icon('Rss', 15) %>RSS</a>
+    <a href="#top" class="icon-button" aria-label="回到顶部" title="回到顶部"><%- icon('ArrowUp', 17) %></a>
+  </footer>
+  <%- partial('_partial/search') %>
+  <%- partial('_partial/about') %>
+</body>
+</html>

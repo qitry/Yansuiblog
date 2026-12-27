@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "hexo generate",
+    "test": "npm run build && node --test tools/site.test.js",
     "clean": "hexo clean",
     "deploy": "hexo generate && npx --yes wrangler deploy",
     "dev": "node tools/dev.js",
@@ -13,6 +14,10 @@
     "version": "8.1.2"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/instrument-serif": "^6.0.0",
+    "@tailwindcss/node": "^4.3.5",
+    "class-variance-authority": "^0.7.1",
     "hexo": "^8.0.0",
     "hexo-excerpt": "^1.3.1",
     "hexo-generator-archive": "^2.0.0",
@@ -24,7 +29,11 @@
     "hexo-renderer-marked": "^7.0.0",
     "hexo-renderer-stylus": "^3.0.1",
     "hexo-server": "^3.0.0",
-    "jquery": "^3.7.1"
+    "hexo-util": "^4.0.0",
+    "htmlparser2": "^10.1.0",
+    "lucide": "^1.96.0",
+    "simple-icons": "^16.42.0",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "browser-sync": "^3.0.4",

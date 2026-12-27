@@ -1,0 +1,10 @@
+<dialog id="about" aria-labelledby="profile-name">
+  <div class="profile">
+    <button data-slot="button" class="<%= buttonVariants() %> js-only" aria-label="关闭" title="关闭" data-close-about autofocus><%- icon('X', 18) %></button>
+    <h2 id="profile-name"><%= config.author %></h2>
+    <span><%- icon('MapPin', 15) %><%= theme.profile.location %></span>
+    <p><%= theme.profile.job %></p>
+    <p><%= theme.profile.bio %></p>
+    <%- partial('contacts') %>
+  </div>
+</dialog>

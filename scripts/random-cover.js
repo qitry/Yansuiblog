@@ -20,7 +20,7 @@ function listCovers() {
 
 // 为没有指定 coverImage 的文章分配一张稳定的随机头图（按文章路径哈希，不会每次重新生成都变）
 hexo.extend.filter.register('before_post_render', function(post) {
-  if (post.layout !== 'post') return post;
+  if (hexo.config.theme !== 'tranquilpeak' || post.layout !== 'post') return post;
   if (!post.coverImage) {
     const covers = listCovers();
     if (covers.length) {

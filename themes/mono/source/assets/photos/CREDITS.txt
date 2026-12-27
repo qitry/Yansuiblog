@@ -1,0 +1,9 @@
+Photography from Unsplash, cropped and converted to monochrome WebP.
+https://unsplash.com/license
+
+summit: https://images.unsplash.com/photo-1454496522488-7a8e488e8606
+forest, woods: https://images.unsplash.com/photo-1418065460487-3e41a6c84dc5
+hills: https://images.unsplash.com/photo-1500534314209-a25ddb2bd429
+laptop: https://images.unsplash.com/photo-1517694712202-14dd9538aa97
+building: https://images.unsplash.com/photo-1487958449943-2429e8be8625
+terminal: https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a

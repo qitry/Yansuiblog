@@ -1,0 +1,15 @@
+<% const categories = site.categories.sort('name').filter(category => category.length); %>
+<section class="collection container">
+  <h1>分类</h1>
+  <% if (!categories.length) { %><p class="collection-empty">暂无分类</p><% } %>
+  <% categories.forEach(category => { %>
+    <div class="collection-group" id="posts-list-<%= category.name %>">
+      <h2>
+        <a href="<%= url_for(category.path) %>">
+          <%= category.name %><span class="collection-count"><%= category.length %></span><%- icon('ChevronRight', 16) %>
+        </a>
+      </h2>
+      <%- partial('_partial/collection-list', { entries: category.posts.sort('-date').limit(3), dateFormat: 'YYYY.MM.DD' }) %>
+    </div>
+  <% }) %>
+</section>

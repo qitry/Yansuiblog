@@ -1,0 +1,5 @@
+<nav class="contacts" aria-label="联系和订阅">
+  <a data-slot="button" class="<%= buttonVariants() %>" href="<%= theme.profile.github %>" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><%- icon('Github', 21) %></a>
+  <a data-slot="button" class="<%= buttonVariants() %>" href="mailto:<%= theme.profile.mail %>" title="邮件" aria-label="邮件"><%- icon('Mail', 22) %></a>
+  <a data-slot="button" class="<%= buttonVariants() %>" href="<%= url_for(config.feed.path) %>" title="订阅 RSS" aria-label="订阅 RSS"><%- icon('Rss', 20) %></a>
+</nav>

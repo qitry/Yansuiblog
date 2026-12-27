@@ -1,0 +1,31 @@
+<%
+  const groups = new Map();
+  posts.forEach(post => {
+    const key = post.date.format(page.year ? 'YYYY/MM' : 'YYYY');
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(post);
+  });
+%>
+<section class="collection container">
+  <% if (back) { %>
+    <a class="collection-back" href="<%= url_for(back.path) %>"><%- icon('ArrowLeft', 16) %><%= back.label %></a>
+  <% } %>
+  <h1><%= title %></h1>
+  <% if (!posts.length) { %><p class="collection-empty">暂无文章</p><% } %>
+  <% for (const [key, entries] of groups) { %>
+    <div class="collection-group">
+      <% if (!page.month) {
+        const link = page.year ? config.archive_generator.monthly : config.archive_generator.yearly;
+        const label = page.year ? `${entries[0].date.month() + 1} 月` : key;
+      %>
+        <h2>
+          <% if (link) { %>
+            <a href="<%= url_for(`${config.archive_dir}/${key}/`) %>"><%= label %><%- icon('ChevronRight', 16) %></a>
+          <% } else { %><%= label %><% } %>
+        </h2>
+      <% } %>
+      <%- partial('collection-list', { entries, dateFormat: 'MM.DD' }) %>
+    </div>
+  <% } %>
+  <% if (page.total > 1) { %><%- partial('_partial/pagination') %><% } %>
+</section>
